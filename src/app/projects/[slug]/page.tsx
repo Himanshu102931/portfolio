@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getProject, getProjects } from "@/lib/projects";
-import ProjectArtwork from "@/components/ProjectArtwork";
+import ProjectGallery from "@/components/ProjectGallery";
 import MstShapeExplorer from "@/components/MstShapeExplorer";
 
 export function generateStaticParams() {
@@ -58,14 +58,20 @@ export default async function CaseStudy({
           </div>
         </div>
       </header>
-      <div className="case-art">
-        {meta.slug === "mst-vs-kmeans"
-          ? <MstShapeExplorer />
-          : <ProjectArtwork slug={meta.slug} title={meta.title} />}
-      </div>
+      <ProjectGallery slug={meta.slug} title={meta.title} />
       <div className="case">
         <MDXRemote source={content} />
       </div>
+      {meta.slug === "mst-vs-kmeans" && (
+        <section className="case-experiment" aria-labelledby="experiment-heading">
+          <p className="eyebrow">Interactive experiment</p>
+          <h2 id="experiment-heading" className="editorial-title">See how the data changes.</h2>
+          <p className="text-muted">
+            A conceptual dataset-shape explorer. It illustrates how shape and noise affect clustering; it is not output from the research app.
+          </p>
+          <MstShapeExplorer />
+        </section>
+      )}
     </article>
   );
 }

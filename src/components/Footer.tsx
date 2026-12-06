@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { site } from "@/content/site";
 
 export default function Footer() {
@@ -23,6 +24,13 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <p>
+            <Image
+              className="footer-avatar"
+              src="/images/portrait-avatar.webp"
+              alt=""
+              width={28}
+              height={28}
+            />
             &copy; {new Date().getFullYear()} {site.name}. Built with Next.js and MDX.
           </p>
           <ul className="footer-socials" aria-label="Social links">

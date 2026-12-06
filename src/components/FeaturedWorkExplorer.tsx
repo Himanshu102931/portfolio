@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { ProjectMeta } from "@/lib/projects";
-import ProjectArtwork from "@/components/ProjectArtwork";
+import ProjectCover from "@/components/ProjectCover";
 
 export default function FeaturedWorkExplorer({ projects }: { projects: ProjectMeta[] }) {
   const [selectedSlug, setSelectedSlug] = useState(projects[0]?.slug);
@@ -50,7 +50,13 @@ export default function FeaturedWorkExplorer({ projects }: { projects: ProjectMe
             </a>
           </div>
         </div>
-        <ProjectArtwork slug={selectedProject.slug} title={selectedProject.title} />
+        <Link
+          className="project-cover-link"
+          href={`/projects/${selectedProject.slug}`}
+          aria-label={`Open ${selectedProject.title} case study`}
+        >
+          <ProjectCover slug={selectedProject.slug} />
+        </Link>
       </article>
     </div>
   );

@@ -1,10 +1,17 @@
 import Link from "next/link";
 import type { ProjectMeta } from "@/lib/projects";
-import ProjectArtwork from "@/components/ProjectArtwork";
+import ProjectCover from "@/components/ProjectCover";
 
-export default function ProjectCard({ project }: { project: ProjectMeta }) {
+export default function ProjectCard({ project, featured = false }: { project: ProjectMeta; featured?: boolean }) {
   return (
-    <article className="project-card">
+    <article className={`project-card${featured ? " project-card-featured" : ""}`}>
+      <Link
+        className="project-cover-link"
+        href={`/projects/${project.slug}`}
+        aria-label={`Open ${project.title} case study`}
+      >
+        <ProjectCover slug={project.slug} />
+      </Link>
       <div>
         <h3 className="project-title">
           <Link href={`/projects/${project.slug}`}>{project.title}</Link>
@@ -23,7 +30,6 @@ export default function ProjectCard({ project }: { project: ProjectMeta }) {
           </a>
         </div>
       </div>
-      <ProjectArtwork slug={project.slug} title={project.title} />
     </article>
   );
 }

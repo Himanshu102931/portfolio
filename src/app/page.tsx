@@ -1,18 +1,22 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { getProjects } from "@/lib/projects";
-import HeroArtwork from "@/components/HeroArtwork";
+import HeroPortrait from "@/components/HeroPortrait";
 import FeaturedWorkExplorer from "@/components/FeaturedWorkExplorer";
 
 export default function Home() {
   const projects = getProjects();
+  const [headline, continuation] = site.hero.line.split(", and ");
 
   return (
     <>
       <section className="hero-grid" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">{site.name}</p>
-          <h1 id="hero-title" className="display-title mt-5">{site.hero.line}</h1>
+          <p className="eyebrow">{site.name} / SOFTWARE + SYSTEMS</p>
+          <h1 id="hero-title" className="display-title mt-5">
+            <span className="hero-title-lead">{headline},</span>
+            <span className="hero-title-accent">and {continuation}</span>
+          </h1>
           <p className="hero-intro">{site.hero.intro}</p>
           <div className="hero-actions">
             <Link href="/projects" className="button-primary">
@@ -22,8 +26,9 @@ export default function Home() {
               Get in touch <span aria-hidden="true">↗</span>
             </Link>
           </div>
+          <p className="hero-scroll-cue"><span aria-hidden="true">↓</span> Scroll to explore</p>
         </div>
-        <HeroArtwork />
+        <HeroPortrait />
       </section>
 
       <section className="home-section section-rule" aria-labelledby="featured-projects">

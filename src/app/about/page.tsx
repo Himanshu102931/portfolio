@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { site } from "@/content/site";
 import PageHeading from "@/components/PageHeading";
 
@@ -11,8 +12,22 @@ export default function AboutPage() {
     <div className="pb-8 pt-16 sm:pt-24">
       <PageHeading eyebrow="About" title="A student who likes shipping small, useful things" />
 
-      <div className="editorial-copy">
-        {site.aboutParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      <div className="about-feature">
+        <div className="editorial-copy">
+          {site.aboutParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+        </div>
+        <figure className="about-portrait">
+          <Image
+            src="/images/portrait-formal.webp"
+            alt="Himanshu Gupta, computer science and AI/ML student."
+            fill
+            sizes="(max-width: 760px) 90vw, 360px"
+          />
+          <figcaption>
+            <span>HIMANSHU GUPTA</span>
+            <span>B.TECH · CSE / AI·ML</span>
+          </figcaption>
+        </figure>
       </div>
 
       <section aria-labelledby="education" className="content-section">

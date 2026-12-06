@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/content/site";
@@ -73,7 +74,13 @@ export default function Header({ showResume }: { showResume: boolean }) {
     >
       <div className="page-width header-bar">
         <Link href="/" className="brand" aria-label={`${site.name} home`} onClick={closeMenu}>
-          <span className="brand-mark" aria-hidden="true">HG</span>
+          <Image
+            className="brand-avatar"
+            src="/images/portrait-avatar.webp"
+            alt=""
+            width={40}
+            height={40}
+          />
           <span className="brand-name">{site.name}</span>
         </Link>
 
@@ -83,7 +90,13 @@ export default function Header({ showResume }: { showResume: boolean }) {
 
         <div className="header-tools">
           {showResume && site.resumeUrl && (
-            <a className="header-action resume-link" href={site.resumeUrl}>
+            <a
+              className="header-action resume-link"
+              href={site.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Résumé (opens in a new tab)"
+            >
               Résumé <span aria-hidden="true">↗</span>
             </a>
           )}
