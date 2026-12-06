@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { ProjectMeta } from "@/lib/projects";
+import MascotBadge from "@/components/MascotBadge";
+import { getProjectMascot } from "@/lib/mascot";
 import ProjectCover from "@/components/ProjectCover";
 
 export default function FeaturedWorkExplorer({ projects }: { projects: ProjectMeta[] }) {
@@ -12,6 +14,7 @@ export default function FeaturedWorkExplorer({ projects }: { projects: ProjectMe
   if (!selectedProject) return null;
 
   const titleId = `featured-work-${selectedProject.slug}`;
+  const companion = getProjectMascot(selectedProject.slug);
 
   return (
     <div className="featured-work">
@@ -38,7 +41,13 @@ export default function FeaturedWorkExplorer({ projects }: { projects: ProjectMe
           <p className="project-meta">
             {selectedProject.year} <span aria-hidden="true">/</span> {selectedProject.label}
           </p>
-          <h3 id={titleId} className="project-title">{selectedProject.title}</h3>
+          <div className="project-title-row featured-title-row">
+            <h3 id={titleId} className="project-title">{selectedProject.title}</h3>
+            <MascotBadge
+              {...companion}
+              className="project-info-badge featured-info-badge"
+            />
+          </div>
           <p className="project-summary">{selectedProject.summary}</p>
           <p className="project-stack">Built with: {selectedProject.stack}</p>
           <div className="project-actions">

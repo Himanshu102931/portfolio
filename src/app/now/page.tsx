@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import PageHeading from "@/components/PageHeading";
+import MascotBadge from "@/components/MascotBadge";
 
 export const metadata: Metadata = { title: "Now", alternates: { canonical: "/now" } };
 
@@ -19,7 +20,15 @@ export default function NowPage() {
           <ul>{site.now.building.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>
         <section className="status-panel" aria-labelledby="learning">
-          <h2 id="learning">Learning</h2>
+          <div className="status-panel-heading">
+            <h2 id="learning">Learning</h2>
+            <MascotBadge
+              variant="sprout"
+              outfit="community"
+              label="GROW MODE"
+              className="now-mascot-badge"
+            />
+          </div>
           <ul>{site.now.learning.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>
         <section className="status-panel status-looking" aria-labelledby="looking">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { site } from "@/content/site";
+import MascotBadge from "@/components/MascotBadge";
 import PageHeading from "@/components/PageHeading";
 
 export const metadata: Metadata = { title: "About", alternates: { canonical: "/about" } };
@@ -22,6 +23,12 @@ export default function AboutPage() {
             alt="Himanshu Gupta, computer science and AI/ML student."
             fill
             sizes="(max-width: 760px) 90vw, 360px"
+          />
+          <MascotBadge
+            variant="cat"
+            outfit="community"
+            label="CAMPUS CREW"
+            className="about-mascot-badge"
           />
           <figcaption>
             <span>HIMANSHU GUPTA</span>

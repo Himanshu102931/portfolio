@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import PageHeading from "@/components/PageHeading";
+import MascotBadge from "@/components/MascotBadge";
 
 export const metadata: Metadata = {
   title: "Experience and skills",
@@ -47,7 +48,15 @@ export default function ExperiencePage() {
       </section>
 
       <section aria-labelledby="skills" className="content-section">
-        <h2 id="skills" className="eyebrow mb-5">Skills</h2>
+        <div className="experience-section-heading">
+          <h2 id="skills" className="eyebrow mb-5">Skills</h2>
+          <MascotBadge
+            variant="robot"
+            outfit="data"
+            label="SKILL TREE"
+            className="experience-mascot-badge"
+          />
+        </div>
         <div className="skill-grid">
           {site.skills.map((group) => (
             <section key={group.group} className="skill-group">

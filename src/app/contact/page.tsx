@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 import PageHeading from "@/components/PageHeading";
 import ContactForm from "@/components/ContactForm";
+import MascotBadge from "@/components/MascotBadge";
+import BrandIcon, { type BrandIconName } from "@/components/BrandIcon";
 
 export const metadata: Metadata = { title: "Contact", alternates: { canonical: "/contact" } };
 
 export default function ContactPage() {
-  const socialLinks = [
-    ["GitHub", site.links.github],
-    ["LinkedIn", site.links.linkedin],
-    ["LeetCode", site.links.leetcode],
-    ["Instagram", site.links.instagram],
+  const socialLinks: { label: string; href: string; icon: BrandIconName }[] = [
+    { label: "GitHub", href: site.links.github, icon: "github" },
+    { label: "LinkedIn", href: site.links.linkedin, icon: "linkedin" },
+    { label: "LeetCode", href: site.links.leetcode, icon: "leetcode" },
+    { label: "Instagram", href: site.links.instagram, icon: "instagram" },
   ];
 
   return (
@@ -23,17 +25,29 @@ export default function ContactPage() {
 
       <div className="contact-grid">
         <aside className="contact-aside">
-          <p>
-            Or email{" "}
-            <a href={`mailto:${site.email}`}>{site.email}</a>.
-          </p>
-          <ul className="footer-socials mt-5" aria-label="Social links">
-            {socialLinks.map(([label, href]) => (
-              <li key={label}>
-                <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
-              </li>
-            ))}
-          </ul>
+          <div className="contact-aside-panel">
+            <p>Or email me directly:</p>
+            <a className="contact-email" href={`mailto:${site.email}`}>
+              <BrandIcon name="gmail" />
+              <span>{site.email}</span>
+            </a>
+            <ul className="contact-socials" aria-label="Social links">
+              {socialLinks.map(({ label, href, icon }) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    <BrandIcon name={icon} />
+                    <span>{label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <MascotBadge
+              variant="robot"
+              outfit="hello"
+              label="MAIL BOT / READY"
+              className="contact-mascot-badge"
+            />
+          </div>
         </aside>
         <ContactForm fallbackEmail={site.email} />
       </div>

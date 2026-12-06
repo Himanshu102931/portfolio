@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import Avatar from "@/components/Avatar";
 import { nav, site } from "@/content/site";
 
 const themeKey = "portfolio-theme";
@@ -74,13 +74,7 @@ export default function Header({ showResume }: { showResume: boolean }) {
     >
       <div className="page-width header-bar">
         <Link href="/" className="brand" aria-label={`${site.name} home`} onClick={closeMenu}>
-          <Image
-            className="brand-avatar"
-            src="/images/portrait-avatar.webp"
-            alt=""
-            width={40}
-            height={40}
-          />
+          <Avatar className="brand-avatar" />
           <span className="brand-name">{site.name}</span>
         </Link>
 

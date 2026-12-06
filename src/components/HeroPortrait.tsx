@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Avatar from "@/components/Avatar";
+import MascotBadge from "@/components/MascotBadge";
 
 export default function HeroPortrait() {
   return (
@@ -14,13 +16,20 @@ export default function HeroPortrait() {
           sizes="(max-width: 760px) 90vw, (max-width: 1100px) 48vw, 520px"
         />
       </div>
+      <MascotBadge
+        outfit="builder"
+        pose="climb"
+        variant="robot"
+        label="BUILD MODE"
+        className="hero-mascot-badge"
+      />
       <span className="hero-photo-label">COMMUNITY / IN PERSON</span>
       <div className="hero-portrait-note">
         <span className="hero-portrait-note-dot" aria-hidden="true" />
         <span>Ideas, built with people.</span>
       </div>
       <div className="hero-portrait-id">
-        <Image src="/images/portrait-avatar.webp" alt="" width={48} height={48} />
+        <Avatar className="hero-portrait-avatar" />
         <span>
           <strong>Himanshu Gupta</strong>
           <small>B.Tech CSE · AI/ML · 2027</small>

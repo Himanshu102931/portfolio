@@ -3,6 +3,9 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { getProjects } from "@/lib/projects";
 import PageHeading from "@/components/PageHeading";
+import MascotBadge from "@/components/MascotBadge";
+import { getProjectMascot } from "@/lib/mascot";
+import ProjectClimberNavigation from "@/components/ProjectClimberNavigation";
 import ProjectCard from "@/components/ProjectCard";
 import ProjectCover from "@/components/ProjectCover";
 
@@ -27,10 +30,13 @@ export default function ProjectsPage() {
           </div>
           <span className="project-count">{String(featured.length).padStart(2, "0")} case studies</span>
         </div>
-        <div className="project-list project-grid">
-          {featured.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} featured={index === 0} />
-          ))}
+        <div className="project-gallery-layout">
+          <ProjectClimberNavigation projects={featured.map(({ slug, title }) => ({ slug, title }))} />
+          <div className="project-list project-grid">
+            {featured.map((project, index) => (
+              <ProjectCard key={project.slug} project={project} featured={index === 0} />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -45,9 +51,15 @@ export default function ProjectsPage() {
         <div className="project-list project-grid">
           {site.otherProjects.map((project) => (
             <article key={project.title} className="project-card project-card-other">
-              <ProjectCover slug="asteroids" />
+            <ProjectCover slug="asteroids" />
               <div>
+              <div className="project-title-row">
                 <h3 className="project-title">{project.title}</h3>
+                <MascotBadge
+                  {...getProjectMascot("asteroids")}
+                  className="project-info-badge"
+                />
+              </div>
                 <p className="project-summary">{project.summary}</p>
                 <p className="project-meta mt-3">{project.year} <span aria-hidden="true">/</span> {project.label}</p>
                 <div className="project-actions">

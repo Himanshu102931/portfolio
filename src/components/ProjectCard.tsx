@@ -1,10 +1,17 @@
 import Link from "next/link";
 import type { ProjectMeta } from "@/lib/projects";
+import MascotBadge from "@/components/MascotBadge";
+import { getProjectMascot } from "@/lib/mascot";
 import ProjectCover from "@/components/ProjectCover";
 
 export default function ProjectCard({ project, featured = false }: { project: ProjectMeta; featured?: boolean }) {
+  const companion = getProjectMascot(project.slug);
+
   return (
-    <article className={`project-card${featured ? " project-card-featured" : ""}`}>
+    <article
+      id={`project-${project.slug}`}
+      className={`project-card${featured ? " project-card-featured" : ""}`}
+    >
       <Link
         className="project-cover-link"
         href={`/projects/${project.slug}`}
@@ -13,9 +20,15 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
         <ProjectCover slug={project.slug} />
       </Link>
       <div>
-        <h3 className="project-title">
-          <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-        </h3>
+        <div className="project-title-row">
+          <h3 className="project-title">
+            <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+          </h3>
+          <MascotBadge
+            {...companion}
+            className="project-info-badge"
+          />
+        </div>
         <p className="project-summary">{project.summary}</p>
         <p className="project-meta mt-3">
           {project.year} <span aria-hidden="true">/</span> {project.label}
