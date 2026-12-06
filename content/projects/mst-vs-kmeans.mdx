@@ -1,0 +1,53 @@
+---
+title: MST vs K-Means Robustness Analysis
+year: "2026"
+label: Group research project
+order: 1
+summary: An interactive lab that tests how minimum-spanning-tree clustering and K-Means behave as cluster shapes, noise and outliers change.
+stack: Python, NumPy, scikit-learn, Streamlit, Plotly, pytest, GitHub Actions.
+repo: https://github.com/Himanshu102931/MST-KMeans-Robustness-Analysis
+demo: ""
+---
+
+## Problem
+
+K-Means assumes clusters are round blobs. Clustering with a minimum spanning tree (MST) can follow odd shapes, but it is fragile when noise points sit between clusters. How do the two compare as the shape of the data, the amount of noise and the number of outliers change?
+
+## Solution
+
+A Streamlit lab where you pick a dataset (Gaussian blobs, two moons or concentric circles), turn noise and outlier sliders, and watch both algorithms respond. Results are scored with the Adjusted Rand Index (ARI), so "better" is a number rather than an opinion.
+
+## Features
+
+- Three dataset shapes: blobs, two moons, concentric circles.
+- Noise and outlier sweeps with ARI plotted against each setting.
+- Quick and Extended run modes.
+- Side-by-side clustering plots built with Plotly.
+
+## My role
+
+Built as a two-person group research project. Both of us are credited as contributors in the repository.
+
+## Architecture
+
+Both algorithms are written from scratch in NumPy rather than imported: K-Means++ initialisation for K-Means, and a dense Prim's algorithm with a disjoint-set union (union-find) for the MST. A Streamlit front end calls them and Plotly draws the charts.
+
+## Technology choices
+
+NumPy keeps the algorithm code visible, so the failure cases can be explained from the code itself. Streamlit makes the lab interactive without writing a separate web front end. scikit-learn is used for datasets and the ARI metric.
+
+## Hardest challenge
+
+MST chaining: a few noise points between two clusters act as stepping stones, so the MST joins clusters that should stay separate. Seeing this happen, and then seeing K-Means fail on concentric circles for the opposite reason, is the main lesson of the project.
+
+## Testing
+
+169 automated tests, run with pytest. When I ran the suite for this site, all 169 passed in about 51 seconds. The repository also runs checks through GitHub Actions.
+
+## Limitations
+
+- K-Means cannot separate non-convex shapes such as two moons or circles.
+- MST clustering chains through noise and can isolate single outliers as their own clusters.
+- Benchmark timings are noisy, and Quick mode trades accuracy for speed.
+
+{/* TODO (Himanshu): add an "AI and tooling disclosure" section here if AI tools were used on this project. */}

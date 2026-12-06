@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: theme("colors.page");
+  scroll-behavior: smooth;
+}
+
+body {
+  background: theme("colors.page");
+  color: theme("colors.ink");
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+}
+
+::selection {
+  background: theme("colors.accent");
+  color: theme("colors.page");
+}
+
+:focus-visible {
+  outline: 2px solid theme("colors.accent");
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Scroll reveal: shown once. Disabled for reduced motion. */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Case study body (rendered from MDX) */
+.case h2 {
+  font-family: theme("fontFamily.serif");
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin-top: 2.75rem;
+  margin-bottom: 0.75rem;
+  color: theme("colors.ink");
+}
+.case p,
+.case li {
+  color: theme("colors.ink");
+  opacity: 0.92;
+}
+.case p {
+  margin-bottom: 1rem;
+}
+.case ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+}
+.case li {
+  margin-bottom: 0.35rem;
+}
+.case a {
+  color: theme("colors.accent");
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+.case code {
+  font-family: theme("fontFamily.mono");
+  font-size: 0.9em;
+  background: theme("colors.surface");
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}

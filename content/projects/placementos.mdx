@@ -1,0 +1,55 @@
+---
+title: PlacementOS
+year: "2026"
+label: AI-assisted, solo product
+order: 2
+summary: A local-first dashboard that turns scattered placement preparation into a daily priority list and a spaced-repetition review schedule.
+stack: React 19, TypeScript, Vite, Tailwind CSS, Vitest, browser localStorage.
+repo: https://github.com/Himanshu102931/OS
+demo: ""
+---
+
+## Problem
+
+Placement preparation is spread across DSA practice, core subjects, aptitude and soft skills. It is hard to know what to do today, and easy to forget what you studied last week.
+
+## Solution
+
+A dashboard that scores what to study each day with a documented six-factor formula, and schedules revisions with a four-box spaced-repetition system. Everything runs in the browser, so there are no accounts and no data leaves the device.
+
+## Features
+
+- Daily priority list from a deterministic study-priority engine.
+- Four-box spaced-repetition review schedule.
+- Local-first storage with no sign-up.
+- Built around one learner's placement roadmap.
+
+## My role
+
+Product owner, specifier and reviewer. I defined what the product should do, wrote the rules the engines follow, directed the AI agents that wrote most of the code, and reviewed the results. I am being direct about this: most of the code was written by AI agents, not typed by me.
+
+## Architecture
+
+React and TypeScript on Vite. Data sits in browser localStorage behind a storage adapter, so the storage layer can be swapped later. The scoring and scheduling logic lives in pure functions, which means the same input always gives the same output and each function is easy to test.
+
+## Technology choices
+
+Local-first means no backend to run and no privacy question about personal study data. Pure-function engines keep the important logic separate from the interface, which is what makes a large automated test suite practical.
+
+## Hardest challenge
+
+Keeping the engines deterministic and covered by tests as features kept being added. The repository has 115 commits over roughly a month, so the rules changed often and the tests had to keep up.
+
+## Testing
+
+A suite of more than 1,700 automated tests written with Vitest. At the time of writing one date-sensitive test is failing and is being fixed, so I quote the size of the suite rather than a perfect pass rate.
+
+## Limitations
+
+- Data lives on one device, with no sync.
+- No accounts or sharing.
+- Designed for a single learner's roadmap, not as a general product.
+
+## AI and tooling disclosure
+
+PlacementOS was built with AI coding agents. The repository contains agent instruction files, and I treat that as something to state openly rather than hide. The product decisions, the formulas and the review are mine; most of the code generation was done by the agents.

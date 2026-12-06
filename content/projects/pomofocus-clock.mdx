@@ -1,0 +1,50 @@
+---
+title: PomoFocus Clock
+year: "2026"
+label: AI-assisted, solo product
+order: 3
+summary: A privacy-first Pomodoro timer with tasks, recurring tasks, a session calendar, themes and soundscapes.
+stack: Next.js 14, React 18, TypeScript, Tailwind CSS, Dexie.js (IndexedDB), a Web Worker for timing.
+repo: https://github.com/Himanshu102931/pomodoro
+demo: ""
+---
+
+## Problem
+
+Many existing Pomodoro sites are cluttered or track what you do. I wanted a clean timer that keeps its data on my own device.
+
+## Solution
+
+A focus timer with task and subtask lists, recurring tasks, a calendar of past sessions, themes, soundscapes and keyboard shortcuts. Data is stored in the browser, not on a server.
+
+## Features
+
+- Pomodoro timer with task and subtask lists.
+- Recurring tasks.
+- Calendar view of past sessions.
+- Themes, soundscapes and keyboard shortcuts.
+
+## My role
+
+Product owner and reviewer. I decided the feature set and how it should behave, directed the AI agents that wrote most of the code, and reviewed the output. Most of the code was written by AI agents.
+
+## Architecture
+
+Next.js with React and TypeScript. Dexie.js wraps IndexedDB for local storage of tasks and sessions. The countdown runs in a Web Worker so it is not slowed down when the tab is in the background. The project started from an Astro starter and was migrated to Next.js.
+
+## Technology choices
+
+IndexedDB through Dexie handles more data than localStorage and keeps everything on the device. A Web Worker is the standard way to keep timers accurate when a browser throttles background tabs.
+
+## Hardest challenge
+
+Timer accuracy when a tab is in the background. Browsers slow down timers on hidden tabs, so a naive countdown drifts. Moving the clock into a Web Worker is how this project addresses it.
+
+## Limitations
+
+- Data stays on one device, with no sync between devices.
+- The repository history shows a very fast build over four days in August 2026, so some features have had little real-world use yet.
+
+## AI and tooling disclosure
+
+PomoFocus Clock was built with AI coding agents under my direction. I wrote the product requirements and reviewed the results; the agents wrote most of the code.
