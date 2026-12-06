@@ -35,7 +35,7 @@ export const site = {
 
   aboutParagraphs: [
     "I am a final-year B.Tech student in Computer Science and Engineering (AI/ML) at MRIIRS, graduating in May 2027. I like turning an idea into something a person can open and use, and then finding out why it works or breaks.",
-    "My projects are a mix of web apps and Python. PlacementOS is a local-first dashboard I designed and directed to organise my own placement preparation, with spaced repetition and a deterministic study-priority engine. PomoFocus Clock is a privacy-first Pomodoro and task app. With a project partner I built an interactive Streamlit lab that tests how minimum-spanning-tree clustering and K-Means behave under noise and outliers. I also built a small Asteroids game in Pygame while working through a guided course.",
+    "My projects are a mix of web apps and Python. PlacementOS is a local-first learning platform I designed and directed to organise computer science and placement preparation, with a structured curriculum, interactive lessons and a deterministic spaced-revision engine. PomoFocus Clock is a privacy-first Pomodoro and task app. With a project partner I built an interactive Streamlit lab that tests how minimum-spanning-tree clustering and K-Means behave under noise and outliers. I also built a small Asteroids game in Pygame while working through a guided course.",
     "I use AI tools while building, and each project page says where and how. Beyond software, I am Community Manager at Hackers Cult, coordinating teams and operations across student hackathons, and I have worked on media and design for campus theatre and sustainability groups.",
     "Right now I am practising data structures and algorithms and learning backend development and deployment. I am looking for software or data roles where I can keep learning on real systems.",
   ],
@@ -147,7 +147,7 @@ export const site = {
     updated: "6 Dec 2026",
     building: [
       "This portfolio site, built by hand with Next.js and MDX.",
-      "Cleaning up the PlacementOS test suite and documentation.",
+      "Authoring curriculum lessons and tests for PlacementOS 2.0.",
     ],
     learning: [
       "Data structures and algorithms, practised on LeetCode.",

@@ -44,10 +44,12 @@ MST chaining: a few noise points between two clusters act as stepping stones, so
 
 169 automated tests, run with pytest. When I ran the suite for this site, all 169 passed in about 51 seconds. The repository also runs checks through GitHub Actions.
 
+## AI and tooling disclosure
+
+AI tools were used while building this project, in the algorithm code, the Streamlit interface, the tests and the write-up. Both contributors reviewed the output and are credited as authors in the repository: the MinKMeans implementation, the MST clustering logic and the experiment design are ours, with AI used to speed up implementation and debugging rather than to replace the analysis. The failure cases described above are ones we ran, looked at and explained ourselves.
+
 ## Limitations
 
 - K-Means cannot separate non-convex shapes such as two moons or circles.
 - MST clustering chains through noise and can isolate single outliers as their own clusters.
 - Benchmark timings are noisy, and Quick mode trades accuracy for speed.
-
-{/* TODO (Himanshu): add an "AI and tooling disclosure" section here if AI tools were used on this project. */}

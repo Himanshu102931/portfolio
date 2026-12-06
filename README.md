@@ -54,11 +54,16 @@ Messages are forwarded and never stored. Never put a secret in a variable that s
 ## Before you publish: checklist
 
 - [ ] Check every claim on the site is still true, especially the Codec Technologies internship and the AI-use wording.
-- [ ] Add `public/resume.pdf`.
-- [ ] Switch your Git commit email to your GitHub no-reply address (GitHub Settings, Emails) so your personal address stops appearing in new commits.
-- [ ] Fix the failing PlacementOS test and update its README test count.
-- [ ] Confirm the MST, PlacementOS and PomoFocus demos load, then add them to the `.mdx` files.
-- [ ] Write a README for the Asteroids repository stating it is a guided project.
-- [ ] Correct the `limecraft` line in your GitHub profile README (it is a business website, not a voxel game).
+- [x] Add `public/resume.pdf`.
+- [x] Switch your Git commit email to your GitHub no-reply address (GitHub Settings, Emails) so your personal address stops appearing in new commits.
+- [ ] Update the `PlacementOS-2` README status line: it still says "Milestone M3, 1 canonical lesson published", but `docs/PROJECT_STATUS.md` is at M4-A2 with 489/489 tests passing. The screenshots and the README disagree, so one of them is stale.
+- [x] Confirm the MST, PlacementOS and PomoFocus demos load, then add them to the `.mdx` files. **Checked 6 Dec 2026: none of the three has a publicly loadable demo.** The Streamlit URL for MST redirects to a sign-in page, PlacementOS 2.0 is not deployed, and PomoFocus has no deploy. All three keep `demo: ""`. Add a URL only after you have opened it in a browser yourself.
+- [x] Write a README for the Asteroids repository stating it is a guided project.
+- [x] Correct the `limecraft` line in your GitHub profile README (it is a business website, not a voxel game).
 - [ ] Decide whether the contact email on the site should be a forwarding alias on your own domain.
-- [ ] Add an AI and tooling note to the MST case study (there is a TODO comment at the bottom of its `.mdx` file).
+- [x] Add an AI and tooling note to the MST case study (there is a TODO comment at the bottom of its `.mdx` file).
+- [x] Point the PlacementOS case study at `PlacementOS-2` instead of the old `OS` repository, and rewrite the text to match what the current build actually does.
+
+## Demo policy
+
+A `demo:` URL goes in a project's `.mdx` frontmatter only after you have opened it in a browser and seen it work. A link that redirects to a login page is not a demo, and a dead link costs more than no link.
