@@ -6,8 +6,8 @@
 
 export const site = {
   name: "Himanshu Gupta",
-  // Replace with your real address after the first deploy (used for sitemap and social previews).
-  url: "https://himanshu-gupta.vercel.app",
+  // Your real deploy address. Used for the sitemap, robots.txt, canonical URL and social previews.
+  url: "https://himanshu-gupta-portfolio-kohl.vercel.app",
   pageTitle: "Himanshu Gupta | CSE (AI/ML) student who builds practical software",
   description:
     "Himanshu Gupta is a B.Tech CSE (AI/ML) student at MRIIRS who builds web apps and Python tools and helps run student tech communities.",
