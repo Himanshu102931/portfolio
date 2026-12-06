@@ -12,12 +12,14 @@ export default function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
       setShown(true);
+      setReady(true);
       return;
     }
     const io = new IntersectionObserver(
@@ -27,14 +29,19 @@ export default function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
     );
     io.observe(el);
+    setReady(true);
     return () => io.disconnect();
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${shown ? "in" : ""} ${className}`}>
+    <div
+      ref={ref}
+      className={`reveal${ready ? " reveal-ready" : ""}${shown ? " reveal-in" : ""} ${className}`}
+      onFocusCapture={() => setShown(true)}
+    >
       {children}
     </div>
   );

@@ -4,6 +4,7 @@ import PageHeading from "@/components/PageHeading";
 import ContactForm from "@/components/ContactForm";
 import MascotBadge from "@/components/MascotBadge";
 import BrandIcon, { type BrandIconName } from "@/components/BrandIcon";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = { title: "Contact", alternates: { canonical: "/contact" } };
 
@@ -23,34 +24,36 @@ export default function ContactPage() {
         lead="For roles, collaborations or questions about a project. Messages are forwarded to my inbox and not stored."
       />
 
-      <div className="contact-grid">
-        <aside className="contact-aside">
-          <div className="contact-aside-panel">
-            <p>Or email me directly:</p>
-            <a className="contact-email" href={`mailto:${site.email}`}>
-              <BrandIcon name="gmail" />
-              <span>{site.email}</span>
-            </a>
-            <ul className="contact-socials" aria-label="Social links">
-              {socialLinks.map(({ label, href, icon }) => (
-                <li key={label}>
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    <BrandIcon name={icon} />
-                    <span>{label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <MascotBadge
-              variant="robot"
-              outfit="hello"
-              label="MAIL BOT / READY"
-              className="contact-mascot-badge"
-            />
-          </div>
-        </aside>
-        <ContactForm fallbackEmail={site.email} />
-      </div>
+      <Reveal>
+        <div className="contact-grid">
+          <aside className="contact-aside">
+            <div className="contact-aside-panel">
+              <p>Or email me directly:</p>
+              <a className="contact-email" href={`mailto:${site.email}`}>
+                <BrandIcon name="gmail" />
+                <span>{site.email}</span>
+              </a>
+              <ul className="contact-socials" aria-label="Social links">
+                {socialLinks.map(({ label, href, icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      <BrandIcon name={icon} />
+                      <span>{label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <MascotBadge
+                variant="robot"
+                outfit="hello"
+                label="MAIL BOT / READY"
+                className="contact-mascot-badge"
+              />
+            </div>
+          </aside>
+          <ContactForm fallbackEmail={site.email} />
+        </div>
+      </Reveal>
     </div>
   );
 }

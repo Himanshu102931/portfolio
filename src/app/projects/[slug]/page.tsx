@@ -7,6 +7,7 @@ import { getProjectMascot } from "@/lib/mascot";
 import MascotBadge from "@/components/MascotBadge";
 import ProjectGallery from "@/components/ProjectGallery";
 import MstShapeExplorer from "@/components/MstShapeExplorer";
+import Reveal from "@/components/Reveal";
 
 export function generateStaticParams() {
   return getProjects().map((p) => ({ slug: p.slug }));
@@ -71,19 +72,27 @@ export default async function CaseStudy({
           </div>
         </div>
       </header>
-      <ProjectGallery slug={meta.slug} title={meta.title} />
-      <div className="case">
-        <MDXRemote source={content} />
-      </div>
+      <Reveal>
+        <ProjectGallery slug={meta.slug} title={meta.title} />
+      </Reveal>
+      <Reveal>
+        <div className="case">
+          <MDXRemote source={content} />
+        </div>
+      </Reveal>
       {meta.slug === "mst-vs-kmeans" && (
-        <section className="case-experiment" aria-labelledby="experiment-heading">
-          <p className="eyebrow">Interactive experiment</p>
-          <h2 id="experiment-heading" className="editorial-title">See how the data changes.</h2>
-          <p className="text-muted">
-            A conceptual dataset-shape explorer. It illustrates how shape and noise affect clustering; it is not output from the research app.
-          </p>
-          <MstShapeExplorer />
-        </section>
+        <Reveal>
+          <section className="case-experiment" aria-labelledby="experiment-heading">
+            <p className="eyebrow">Interactive browser lab</p>
+            <h2 id="experiment-heading" className="editorial-title">See the algorithms respond.</h2>
+            <p className="text-muted">
+              This separate, seeded demo runs browser-side versions of Prim&apos;s MST edge cut and K-Means++.
+              ARI compares predictions with generated labels (1.00 is exact agreement; inlier ARI excludes
+              injected outliers). These are single-run illustrations, not benchmarks from the Python research app.
+            </p>
+            <MstShapeExplorer />
+          </section>
+        </Reveal>
       )}
     </article>
   );

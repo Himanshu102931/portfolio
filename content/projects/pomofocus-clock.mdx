@@ -9,42 +9,34 @@ repo: https://github.com/Himanshu102931/pomodoro
 demo: ""
 ---
 
-## Problem
+## The problem
 
-Many existing Pomodoro sites are cluttered or track what you do. I wanted a clean timer that keeps its data on my own device.
+I wanted a focus timer that felt calm, kept useful task context close, and did not send personal activity to a server. Many existing Pomodoro pages felt cluttered or tracked what people did.
 
-## Solution
+## From task to reflection
 
-A focus timer with task and subtask lists, recurring tasks, a calendar of past sessions, themes, soundscapes and keyboard shortcuts. Data is stored in the browser, not on a server.
+PomoFocus connects a focus session to the work around it:
 
-## Features
+1. **Choose the work:** tasks, subtasks, priorities and recurring tasks help keep the next action visible.
+2. **Focus:** the timer runs in a Web Worker, avoiding the drift that can happen when browsers throttle background tabs.
+3. **Look back:** the calendar and statistics summarize past sessions, while themes, soundscapes and keyboard shortcuts shape the session itself.
 
-- Pomodoro timer with task and subtask lists.
-- Recurring tasks.
-- Calendar view of past sessions.
-- Themes, soundscapes and keyboard shortcuts.
+The screenshots show this as a timer, task panel, session calendar and statistics view—not just a countdown in isolation.
 
-## My role
+## Decisions behind the experience
 
-Product owner and reviewer. I decided the feature set and how it should behave, directed the AI agents that wrote most of the code, and reviewed the output. Most of the code was written by AI agents.
+> **Keep personal data on the device.** Dexie.js stores tasks and sessions in IndexedDB. This avoids a service or account, but there is no cross-device sync.
 
-## Architecture
+The timer's accuracy was the hardest engineering constraint. A countdown tied only to a page interval can drift when the tab is backgrounded, so the clock runs in a Web Worker instead.
 
-Next.js with React and TypeScript. Dexie.js wraps IndexedDB for local storage of tasks and sessions. The countdown runs in a Web Worker so it is not slowed down when the tab is in the background. The project started from an Astro starter and was migrated to Next.js.
+The project began from an Astro starter and was later migrated to Next.js. The current stack is Next.js, React and TypeScript, with Tailwind CSS for the interface.
 
-## Technology choices
+## My role and AI use
 
-IndexedDB through Dexie handles more data than localStorage and keeps everything on the device. A Web Worker is the standard way to keep timers accurate when a browser throttles background tabs.
+I was the product owner and reviewer: I defined the feature set and expected behavior, directed the AI coding agents, and reviewed their output. The agents wrote most of the code.
 
-## Hardest challenge
+## Trade-offs and limits
 
-Timer accuracy when a tab is in the background. Browsers slow down timers on hidden tabs, so a naive countdown drifts. Moving the clock into a Web Worker is how this project addresses it.
-
-## Limitations
-
-- Data stays on one device, with no sync between devices.
-- The repository history shows a very fast build over four days in August 2026, so some features have had little real-world use yet.
-
-## AI and tooling disclosure
-
-PomoFocus Clock was built with AI coding agents under my direction. I wrote the product requirements and reviewed the results; the agents wrote most of the code.
+- Tasks and sessions remain on one device; there is no account or sync.
+- Repository history shows a four-day build in August 2026, so the features have had limited real-world use so far.
+- The product is a focused personal tool, not a team or shared productivity system.

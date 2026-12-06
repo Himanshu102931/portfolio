@@ -17,7 +17,10 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
         href={`/projects/${project.slug}`}
         aria-label={`Open ${project.title} case study`}
       >
-        <ProjectCover slug={project.slug} />
+        <ProjectCover
+          slug={project.slug}
+          sizes="(max-width: 760px) calc(100vw - 74px), (max-width: 1100px) 72vw, (max-width: 1500px) 60vw, 900px"
+        />
       </Link>
       <div>
         <div className="project-title-row">

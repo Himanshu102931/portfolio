@@ -1,7 +1,13 @@
 import Image from "next/image";
 import { getProjectScreenshots } from "@/content/project-media";
 
-export default function ProjectCover({ slug }: { slug: string }) {
+export default function ProjectCover({
+  slug,
+  sizes = "(max-width: 760px) 100vw, (max-width: 1100px) 46vw, 540px",
+}: {
+  slug: string;
+  sizes?: string;
+}) {
   const screenshots = getProjectScreenshots(slug);
   const cover = screenshots[0];
 
@@ -15,7 +21,8 @@ export default function ProjectCover({ slug }: { slug: string }) {
         src={cover.src}
         alt={cover.alt}
         fill
-        sizes="(max-width: 760px) 100vw, (max-width: 1100px) 46vw, 540px"
+        sizes={sizes}
+        quality={90}
       />
       <figcaption className="project-cover-caption">
         <span>{cover.label}</span>
