@@ -5,9 +5,6 @@ import Script from "next/script";
 
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY; // public by design
 
-const field =
-  "mt-1 w-full rounded border border-line bg-surface px-3 py-2 text-ink placeholder:text-muted focus:border-accent";
-
 export default function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -37,33 +34,27 @@ export default function ContactForm({ fallbackEmail }: { fallbackEmail: string }
 
   if (status === "sent") {
     return (
-      <p role="status" className="rounded border border-accent p-4 text-accent">
+      <p role="status" aria-live="polite" className="contact-form text-accent">
         Thanks, your message was sent. I will reply soon.
       </p>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5" noValidate={false}>
+    <form onSubmit={onSubmit} className="contact-form space-y-5">
       {siteKey && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
 
-      <div>
-        <label htmlFor="name" className="font-mono text-sm text-muted">
-          Name
-        </label>
-        <input id="name" name="name" required maxLength={100} autoComplete="name" className={field} />
+      <div className="form-field">
+        <label htmlFor="name">Name</label>
+        <input id="name" name="name" required maxLength={100} autoComplete="name" className="form-control" />
       </div>
-      <div>
-        <label htmlFor="email" className="font-mono text-sm text-muted">
-          Your email
-        </label>
-        <input id="email" name="email" type="email" required maxLength={200} autoComplete="email" className={field} />
+      <div className="form-field">
+        <label htmlFor="email">Your email</label>
+        <input id="email" name="email" type="email" required maxLength={200} autoComplete="email" className="form-control" />
       </div>
-      <div>
-        <label htmlFor="message" className="font-mono text-sm text-muted">
-          Message
-        </label>
-        <textarea id="message" name="message" required minLength={10} maxLength={4000} rows={6} className={field} />
+      <div className="form-field">
+        <label htmlFor="message">Message</label>
+        <textarea id="message" name="message" required minLength={10} maxLength={4000} rows={6} className="form-control" />
       </div>
 
       {/* Honeypot: hidden from people, bots fill it in. */}
@@ -72,18 +63,19 @@ export default function ContactForm({ fallbackEmail }: { fallbackEmail: string }
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {siteKey && <div className="cf-turnstile" data-sitekey={siteKey} data-theme="dark" />}
+      {siteKey && <div className="cf-turnstile" data-sitekey={siteKey} data-theme="auto" />}
 
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded border border-accent bg-accent px-5 py-2.5 font-mono text-sm text-page hover:border-ink hover:bg-ink disabled:opacity-60"
+        className="button-primary disabled:cursor-wait disabled:opacity-60"
       >
         {status === "sending" ? "Sending..." : "Send message"}
       </button>
 
+      {status === "sending" && <p role="status" aria-live="polite">Sending your message...</p>}
       {status === "error" && (
-        <p role="alert" className="text-coral">
+        <p role="alert" className="form-feedback">
           {message}
         </p>
       )}

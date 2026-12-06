@@ -2,49 +2,47 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 import PageHeading from "@/components/PageHeading";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", alternates: { canonical: "/about" } };
 
 export default function AboutPage() {
+  const leadership = [...site.leadership, site.work[0]];
+
   return (
-    <div className="max-w-read">
+    <div className="pb-8 pt-16 sm:pt-24">
       <PageHeading eyebrow="About" title="A student who likes shipping small, useful things" />
 
-      <div className="space-y-5 text-lg">
-        {site.aboutParagraphs.map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
+      <div className="editorial-copy">
+        {site.aboutParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
       </div>
 
-      <section aria-labelledby="edu" className="mt-16">
-        <h2 id="edu" className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">
-          Education
-        </h2>
-        <ul className="divide-y divide-line">
-          {site.education.map((e) => (
-            <li key={e.what} className="py-4">
-              <p>{e.what}</p>
-              <p className="text-muted">{e.where}</p>
-              <p className="font-mono text-xs text-muted">{e.when}</p>
-            </li>
+      <section aria-labelledby="education" className="content-section">
+        <h2 id="education" className="eyebrow">Education</h2>
+        <div>
+          {site.education.map((item) => (
+            <article key={item.what} className="education-card">
+              <div>
+                <h3 className="text-lg">{item.what}</h3>
+                <p className="mt-1 text-muted">{item.where}</p>
+              </div>
+              <p>{item.when}</p>
+            </article>
           ))}
-        </ul>
+        </div>
       </section>
 
-      <section aria-labelledby="lead" className="mt-16">
-        <h2 id="lead" className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">
-          Leadership and campus work
-        </h2>
-        <ul className="divide-y divide-line">
-          {[...site.leadership, site.work[0]].map((l) => (
-            <li key={l.org} className="py-4">
-              <p>
-                {l.role}, <span className="text-muted">{l.org}</span>
-              </p>
-              <p className="font-mono text-xs text-muted">{l.when}</p>
-              <p className="mt-1 text-muted">{l.summary}</p>
+      <section aria-labelledby="leadership" className="content-section">
+        <h2 id="leadership" className="eyebrow">Leadership and campus work</h2>
+        <ol className="timeline-list">
+          {leadership.map((item) => (
+            <li className="timeline-item" key={`${item.org}-${item.role}`}>
+              <p className="timeline-date">{item.when}</p>
+              <div>
+                <h3 className="timeline-role">{item.role}, <span className="text-muted">{item.org}</span></h3>
+                <p className="timeline-description">{item.summary}</p>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
     </div>
   );

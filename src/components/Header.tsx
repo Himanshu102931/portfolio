@@ -2,33 +2,122 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/content/site";
 
-export default function Header() {
+const themeKey = "portfolio-theme";
+
+function currentTheme() {
+  if (typeof document === "undefined") return "light";
+  return (
+    document.documentElement.dataset.theme ??
+    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+  );
+}
+
+export default function Header({ showResume }: { showResume: boolean }) {
   const pathname = usePathname();
+  const [theme, setTheme] = useState("light");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setTheme(currentTheme());
+    const preference = window.matchMedia("(prefers-color-scheme: dark)");
+    const updateSystemTheme = (event: MediaQueryListEvent) => {
+      if (!window.localStorage.getItem(themeKey)) {
+        setTheme(event.matches ? "dark" : "light");
+      }
+    };
+    preference.addEventListener("change", updateSystemTheme);
+    return () => preference.removeEventListener("change", updateSystemTheme);
+  }, []);
+
+  function toggleTheme() {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    window.localStorage.setItem(themeKey, next);
+    setTheme(next);
+  }
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  function links() {
+    return nav.map((item) => {
+      const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+      return (
+        <Link
+          key={item.href}
+          href={item.href}
+          aria-current={active ? "page" : undefined}
+          className="nav-link"
+          onClick={closeMenu}
+        >
+          {item.label}
+        </Link>
+      );
+    });
+  }
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
-      <div className="mx-auto flex max-w-wide flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4">
-        <Link href="/" className="font-serif text-lg text-ink hover:text-accent">
-          {site.name}
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          closeMenu();
+          menuButton.current?.focus();
+        }
+      }}
+    >
+      <div className="page-width header-bar">
+        <Link href="/" className="brand" aria-label={`${site.name} home`} onClick={closeMenu}>
+          <span className="brand-mark" aria-hidden="true">HG</span>
+          <span className="brand-name">{site.name}</span>
         </Link>
-        <nav aria-label="Main" className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-sm">
-          {nav.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(item.href + "/");
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={active ? "text-accent" : "text-muted hover:text-ink"}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {links()}
         </nav>
+
+        <div className="header-tools">
+          {showResume && site.resumeUrl && (
+            <a className="header-action resume-link" href={site.resumeUrl}>
+              Résumé <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          <button
+            type="button"
+            className="header-action theme-toggle"
+            onClick={toggleTheme}
+            aria-label="Toggle color theme"
+            aria-pressed={theme === "dark"}
+            title={`Current theme: ${theme}`}
+          >
+            <span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
+          </button>
+          <button
+            type="button"
+            className="menu-toggle"
+            ref={menuButton}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-controls="mobile-navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span>
+          </button>
+        </div>
       </div>
+      <nav
+        id="mobile-navigation"
+        className="page-width mobile-nav"
+        aria-label="Mobile navigation"
+        data-open={menuOpen ? "true" : "false"}
+      >
+        {links()}
+      </nav>
     </header>
   );
 }

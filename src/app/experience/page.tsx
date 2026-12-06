@@ -2,19 +2,24 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 import PageHeading from "@/components/PageHeading";
 
-export const metadata: Metadata = { title: "Experience and skills" };
+export const metadata: Metadata = {
+  title: "Experience and skills",
+  alternates: { canonical: "/experience" },
+};
 
-function Timeline({ items }: { items: { when: string; role: string; org: string; summary: string }[] }) {
+function Timeline({
+  items,
+}: {
+  items: { when: string; role: string; org: string; summary: string }[];
+}) {
   return (
-    <ol className="divide-y divide-line">
-      {items.map((w) => (
-        <li key={w.org + w.role} className="grid gap-1 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-          <p className="font-mono text-xs text-muted sm:pt-1">{w.when}</p>
+    <ol className="timeline-list">
+      {items.map((item) => (
+        <li className="timeline-item" key={`${item.org}-${item.role}`}>
+          <p className="timeline-date">{item.when}</p>
           <div>
-            <p className="font-serif text-xl">
-              {w.role}, <span className="text-muted">{w.org}</span>
-            </p>
-            <p className="mt-1 text-muted">{w.summary}</p>
+            <h3 className="timeline-role">{item.role}, <span className="text-muted">{item.org}</span></h3>
+            <p className="timeline-description">{item.summary}</p>
           </div>
         </li>
       ))}
@@ -24,7 +29,7 @@ function Timeline({ items }: { items: { when: string; role: string; org: string;
 
 export default function ExperiencePage() {
   return (
-    <div className="max-w-read">
+    <div className="pb-8 pt-16 sm:pt-24">
       <PageHeading
         eyebrow="Experience"
         title="Work, leadership and skills"
@@ -32,55 +37,46 @@ export default function ExperiencePage() {
       />
 
       <section aria-labelledby="work">
-        <h2 id="work" className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">
-          Work and internships
-        </h2>
+        <h2 id="work" className="eyebrow">Work and internships</h2>
         <Timeline items={site.work} />
       </section>
 
-      <section aria-labelledby="lead" className="mt-16">
-        <h2 id="lead" className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">
-          Campus leadership
-        </h2>
+      <section aria-labelledby="leadership" className="content-section">
+        <h2 id="leadership" className="eyebrow">Campus leadership</h2>
         <Timeline items={site.leadership} />
       </section>
 
-      <section aria-labelledby="skills" className="mt-16">
-        <h2 id="skills" className="mb-6 font-mono text-xs uppercase tracking-widest text-muted">
-          Skills
-        </h2>
-        <div className="space-y-8">
-          {site.skills.map((g) => (
-            <div key={g.group}>
-              <h3 className="font-serif text-xl">{g.group}</h3>
-              <p className="text-sm text-muted">{g.note}</p>
-              <ul className="mt-3 list-disc space-y-1 pl-5">
-                {g.items.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
+      <section aria-labelledby="skills" className="content-section">
+        <h2 id="skills" className="eyebrow mb-5">Skills</h2>
+        <div className="skill-grid">
+          {site.skills.map((group) => (
+            <section key={group.group} className="skill-group">
+              <h3>{group.group}</h3>
+              <p>{group.note}</p>
+              <ul>
+                {group.items.map((skill) => <li key={skill}>{skill}</li>)}
               </ul>
-            </div>
+            </section>
           ))}
         </div>
       </section>
 
-      <section aria-labelledby="certs" className="mt-16">
-        <h2 id="certs" className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">
-          Certificates
-        </h2>
-        <p className="mb-2 text-sm text-muted">
+      <section aria-labelledby="certificates" className="content-section">
+        <h2 id="certificates" className="eyebrow">Certificates</h2>
+        <p className="mb-4 text-sm text-muted">
           These are participation or attendance certificates, labelled as such.
         </p>
-        <ul className="divide-y divide-line">
-          {site.certificates.map((c) => (
-            <li key={c.title} className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
-              <span className="w-28 shrink-0 font-mono text-xs text-muted">{c.when}</span>
-              <span>
-                {c.title} <span className="font-mono text-xs text-accent">({c.kind})</span>
-              </span>
+        <ol className="timeline-list">
+          {site.certificates.map((certificate) => (
+            <li className="timeline-item" key={certificate.title}>
+              <p className="timeline-date">{certificate.when}</p>
+              <p>
+                {certificate.title}{" "}
+                <span className="font-mono text-xs text-accent">({certificate.kind})</span>
+              </p>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
     </div>
   );

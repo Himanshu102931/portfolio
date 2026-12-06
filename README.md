@@ -1,6 +1,6 @@
 # Himanshu Gupta: portfolio site
 
-Next.js 14, TypeScript, Tailwind CSS and MDX. Every page is static. The only server code is the contact form route.
+Next.js 16, TypeScript, Tailwind CSS and MDX. Pages are statically rendered where possible. The contact form route handles server-side delivery.
 
 ## Run it
 
@@ -10,7 +10,7 @@ npm run dev        # http://localhost:3000
 npm run build      # production check
 ```
 
-Needs Node 18.18 or newer.
+Needs Node.js 20.9 or newer.
 
 ## Where to edit things
 
@@ -34,7 +34,7 @@ Put a PDF (no phone number) at `public/resume.pdf`. To hide the button, set `res
 
 ## Add live demos
 
-When a demo works, add its URL to the top block of the project's `.mdx` file (`demo: "https://..."`). Until then the page says the link is coming.
+When a demo has been verified, add its URL to the top block of the project's `.mdx` file (`demo: "https://..."`). A demo action appears only when a URL is present.
 
 ## Deploy (free)
 

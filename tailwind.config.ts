@@ -7,13 +7,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        page: "#0E1110",
-        surface: "#151917",
-        ink: "#ECE8E1",
-        muted: "#A39F96",
-        accent: "#46B982",
-        coral: "#F2705E",
-        line: "#262B28",
+        page: "rgb(var(--page) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        secondary: "rgb(var(--secondary) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        coral: "rgb(var(--coral) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],

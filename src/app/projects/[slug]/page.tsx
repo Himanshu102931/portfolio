@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getProject, getProjects } from "@/lib/projects";
+import ProjectArtwork from "@/components/ProjectArtwork";
+import MstShapeExplorer from "@/components/MstShapeExplorer";
 
 export function generateStaticParams() {
   return getProjects().map((p) => ({ slug: p.slug }));
@@ -16,7 +18,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return { title: project.meta.title, description: project.meta.summary };
+  return {
+    title: project.meta.title,
+    description: project.meta.summary,
+    alternates: { canonical: `/projects/${project.meta.slug}` },
+  };
 }
 
 export default async function CaseStudy({
@@ -30,42 +36,35 @@ export default async function CaseStudy({
   const { meta, content } = project;
 
   return (
-    <article className="max-w-read">
-      <p className="font-mono text-sm">
-        <Link href="/projects" className="text-muted hover:text-accent">
-          Back to projects
-        </Link>
-      </p>
-
-      <header className="mt-8">
-        <p className="font-mono text-xs text-muted">
-          {meta.year} <span className="text-accent">/</span> {meta.label}
-        </p>
-        <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">{meta.title}</h1>
-        <p className="mt-4 text-lg text-muted">{meta.summary}</p>
-        <p className="mt-4 font-mono text-xs text-muted">Built with: {meta.stack}</p>
-      </header>
-
-      <div className="case mt-6">
-        <MDXRemote source={content} />
-
-        <h2>Demo</h2>
-        {meta.demo ? (
-          <p>
-            <a href={meta.demo} target="_blank" rel="noopener noreferrer">
-              Open the live demo
+    <article className="case-layout pb-8 pt-8 sm:pt-12">
+      <Link href="/projects" className="case-back">
+        <span aria-hidden="true">←</span>&nbsp; All projects
+      </Link>
+      <header className="case-header">
+        <h1 className="editorial-title">{meta.title}</h1>
+        <p className="project-meta mt-4">{meta.year} <span aria-hidden="true">/</span> {meta.label}</p>
+        <p className="case-summary">{meta.summary}</p>
+        <div className="case-stack">
+          <p>Built with: {meta.stack}</p>
+          <div className="case-links">
+            <a className="text-link" href={meta.repo} target="_blank" rel="noopener noreferrer">
+              View repository <span aria-hidden="true">↗</span>
             </a>
-          </p>
-        ) : (
-          <p>A live demo link will be added here once it is confirmed working.</p>
-        )}
-
-        <h2>Repository</h2>
-        <p>
-          <a href={meta.repo} target="_blank" rel="noopener noreferrer">
-            {meta.repo.replace("https://github.com/", "github.com/")}
-          </a>
-        </p>
+            {meta.demo && (
+              <a className="text-link" href={meta.demo} target="_blank" rel="noopener noreferrer">
+                Open live demo <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </header>
+      <div className="case-art">
+        {meta.slug === "mst-vs-kmeans"
+          ? <MstShapeExplorer />
+          : <ProjectArtwork slug={meta.slug} title={meta.title} />}
+      </div>
+      <div className="case">
+        <MDXRemote source={content} />
       </div>
     </article>
   );
